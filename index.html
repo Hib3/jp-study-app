@@ -7,6 +7,7 @@
 @media (min-width:1024px){:root{--colw:1080px}}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
 ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}::-webkit-scrollbar-track{background:transparent}
+@media (pointer:fine){::-webkit-scrollbar{width:10px;height:10px}*{scrollbar-width:auto}}
 html,body{height:100%}
 body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;height:100dvh;overflow:hidden;font-variant-numeric:tabular-nums}
 a{color:var(--accent)}
@@ -77,7 +78,7 @@ progress::-webkit-progress-value{background:var(--accent);border-radius:999px}
 progress::-moz-progress-bar{background:var(--accent);border-radius:999px}
 .kj{font-size:20px}
 .tag{display:inline-block;font-size:11px;border:1px solid var(--border);border-radius:999px;padding:4px 8px;color:var(--text-2)}
-.hw{background:rgba(37,99,235,.16);border-radius:4px;padding:0 2px;cursor:pointer}
+.hw{background:rgba(37,99,235,.08);border-radius:4px;padding:0 2px;cursor:pointer}
 .tgt{font-weight:700;background:var(--jp-hl-bg);color:var(--jp-hl);border-radius:4px;padding:0 2px}
 .instbar{font-weight:600;font-size:14px;line-height:1.55;background:var(--surface-2);border-left:3px solid var(--accent);border-radius:8px;padding:8px 12px;margin:10px 0}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -104,7 +105,7 @@ progress::-moz-progress-bar{background:var(--accent);border-radius:999px}
 #tabbar button.on{color:var(--accent);border-left-color:var(--accent);background:var(--surface-2)}
 body{padding-left:220px}
 }
-ruby rt{font-size:10px;color:var(--text-2)}
+ruby rt{font-size:calc(11px*var(--qfs,1));color:var(--text-2)}
 #tip{position:fixed;z-index:95;display:none;max-width:78vw;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.35);padding:12px;font-size:14px;line-height:1.5}
 #tip .tw{font-size:17px;font-weight:700}
 #tip .tuk{font-size:15px;margin-top:2px}
@@ -130,16 +131,23 @@ ruby rt{font-size:10px;color:var(--text-2)}
 .qcount{font-weight:700;font-size:15px;white-space:nowrap}
 .qprog{height:4px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin:4px max(16px,calc((100% - var(--qcolw))/2)) 8px;flex:none}
 .qprog>div{height:100%;background:var(--accent);border-radius:999px}
-.qscroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px max(16px,calc((100% - var(--qcolw))/2)) 16px}
+.qscroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px max(16px,calc((100% - var(--qcolw))/2)) 144px}
 .aasheet{flex:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;margin:0 max(16px,calc((100% - var(--qcolw))/2)) 8px}
 .qtyped{display:flex;gap:8px;padding:4px 0 8px;margin-top:4px}
 .qtyped input{flex:1;font-size:17px;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);min-height:56px;min-width:0}
 .qtyped input:focus{outline:2px solid var(--accent)}
-.qfoot{flex:none;display:flex;gap:8px;align-items:center;border-top:1px solid var(--border);background:var(--bg);box-shadow:0 -8px 24px rgba(0,0,0,.35);padding:12px max(16px,calc((100% - var(--qcolw))/2)) calc(12px + env(safe-area-inset-bottom));min-height:72px}
+.qfoot{flex:none;display:flex;flex-direction:column;gap:8px;justify-content:center;border-top:1px solid var(--border);background:var(--bg);box-shadow:0 -8px 24px rgba(0,0,0,.35);padding:12px max(16px,calc((100% - var(--qcolw))/2)) calc(12px + env(safe-area-inset-bottom));min-height:72px}
+.qfrow{display:flex;gap:8px;align-items:center;width:100%}
+.qfoot .kbhint{width:100%;padding:0}
+.resgrid{grid-template-columns:repeat(2,1fr)}
+@media (min-width:1024px){.resgrid{grid-template-columns:repeat(3,1fr)}#dash>.resumecard{grid-column:1/-1}}
+.kmodalwrap{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:97;display:flex;align-items:flex-end;justify-content:center}
+.kmodal{background:var(--surface);border-radius:16px 16px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom));width:100%;max-width:640px;max-height:86dvh;overflow-y:auto}
+@media (min-width:1024px){.kmodalwrap{align-items:center}.kmodal{border-radius:16px}}
 .page>.qfoot{padding-left:max(16px,calc((100% - var(--colw))/2));padding-right:max(16px,calc((100% - var(--colw))/2))}
 .qfoot .btn.primary{flex:1;min-height:56px;font-size:17px}
 .listenbtn{width:100%;min-height:64px;font-size:17px}
-.ratechip.on{background:var(--accent-strong);color:#fff;border-color:transparent}
+.ratechip.on{background:var(--accent-strong);color:#fff;border:2px solid var(--accent);box-shadow:0 0 0 2px rgba(79,140,255,.45)}
 #sheetwrap{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:96;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--surface);border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));width:100%;max-width:640px}
 .sheet .btn{width:100%;margin-top:8px}
@@ -403,7 +411,11 @@ function drawDashboard(){
   <p class="muted">${goalMsg(t.a, goal.target)}</p>
   ${['N4','N3','N2'].map(l=>{const lm=masteryBy(l);return '<div class="row"><span style="width:32px"><b>'+l+'</b></span><div class="minibar" style="flex:1"><div style="width:'+lm.pct+'%"></div></div><span class="muted">'+lm.got+' / '+lm.tot+'（'+lm.pct+'%）</span></div>';}).join('')}
   <p class="muted">${tt('goalAutoNote')}</p></details>`;
-  el.innerHTML = todayCard + examCard + tasksCard + levelsCard + details;
+  const sv = loadSavedSession();
+  const resumeCard = sv ? `<div class="card resumecard">
+  <p style="margin:0 0 8px"><b>${tt('resumeTitle')} ・ Q ${(sv.data.i||0)+1} / ${sv.list.length}</b></p>
+  <div class="row"><button class="btn primary" onclick="resumeSession()">${tt('resumeBtn')}</button><button class="btn" onclick="discardSession()">${tt('discardBtn')}</button></div></div>` : '';
+  el.innerHTML = resumeCard + todayCard + examCard + tasksCard + levelsCard + details;
 }
 function shareReport(){
   const t=today(), m=masteryBy(null), st=streakDays();
@@ -557,6 +569,7 @@ function paintStrokes(){
 }
 function stepStroke(){ const paths = document.querySelectorAll('#ksvg path'); if(!paths.length) return; if(strokeStep>=paths.length) strokeStep=0; else strokeStep++; paintStrokes(); }
 function playStrokes(){ const paths = document.querySelectorAll('#ksvg path'); if(!paths.length) return; if(strokeTimer) clearInterval(strokeTimer); strokeStep=0; paintStrokes(); strokeTimer=setInterval(()=>{ strokeStep++; paintStrokes(); if(strokeStep>=paths.length){ clearInterval(strokeTimer); strokeTimer=null; } }, 450); }
+function closeKanji(){ ksel=null; window._lastKsel=null; if(strokeTimer){ clearInterval(strokeTimer); strokeTimer=null; } drawKanji(); }
 function drawKanji(){
   const listEl = document.querySelector('#klist'); if(!listEl) return;
   const q = (document.querySelector('#kq')||{}).value || '';
@@ -576,9 +589,9 @@ function drawKanji(){
       const cp = k.ch.codePointAt(0).toString(16).padStart(5,'0');
       const strokes = KANJIVG[k.ch] || [];
       if(window._lastKsel !== ksel){ window._lastKsel = ksel; strokeStep = 0; if(strokeTimer){ clearInterval(strokeTimer); strokeTimer=null; } }
-      det.innerHTML = `<div class="gcard"><div class="row" style="align-items:flex-start"><span class="kj" style="font-size:34px">${k.ch}</span><span><b>${tt('onLabel')}:</b>${k.on.join('・')||'—'} / <b>${tt('kunLabel')}:</b>${k.kun.join('・')||'—'}<br><span class="muted">${k.meanings.join('; ')}</span><br><button class="btn ${kdone[learnLevel+'|'+k.ch]?'':'primary'}" style="margin-top:6px" onclick="toggleKdone()">${kdone[learnLevel+'|'+k.ch]?tt('learnedUndo'):tt('markLearned')}</button></span></div>
+      det.innerHTML = '<p class="muted">'+tt('kanjiHint')+'</p>' + `<div class="kmodalwrap" onclick="if(event.target===this)closeKanji()"><div class="kmodal"><div class="row" style="justify-content:flex-end"><button class="iconbtn" onclick="closeKanji()" aria-label="Close">${ICON.x}</button></div><div class="gcard"><div class="row" style="align-items:flex-start"><span class="kj" style="font-size:34px">${k.ch}</span><span><b>${tt('onLabel')}:</b>${k.on.join('・')||'—'} / <b>${tt('kunLabel')}:</b>${k.kun.join('・')||'—'}<br><span class="muted">${k.meanings.join('; ')}</span><br><button class="btn ${kdone[learnLevel+'|'+k.ch]?'':'primary'}" style="margin-top:6px" onclick="toggleKdone()">${kdone[learnLevel+'|'+k.ch]?tt('learnedUndo'):tt('markLearned')}</button></span></div>
       ${strokes.length?`<div class="row" style="margin-top:8px"><svg id="ksvg" viewBox="0 0 109 109" width="150" height="150" style="background:var(--bg);border:1px solid var(--border);border-radius:10px">${strokes.map((d,i)=>`<path d="${d}" fill="none" stroke="var(--text-2)" stroke-width="3" stroke-linecap="round" data-si="${i}" style="opacity:.18"/>`).join('')}</svg>
-      <span><button class="btn primary" onclick="playStrokes()">${tt('playStrokes')}</button><br><button class="btn" style="margin-top:6px" onclick="stepStroke()">${tt('nextStroke')}</button><br><span class="muted" id="slabel">${strokes.length} ${tt('strokesWord')} (KanjiVG, CC BY-SA 3.0)</span></span></div>`:`<p class="muted">${tt('noStrokeData')} ・ <a href="https://raw.githubusercontent.com/KanjiVG/kanjivg/main/kanji/${cp}.svg" target="_blank" rel="noopener">${tt('viewExternal')}</a></p>`}</div>`;
+      <span><button class="btn primary" onclick="playStrokes()">${tt('playStrokes')}</button><br><button class="btn" style="margin-top:6px" onclick="stepStroke()">${tt('nextStroke')}</button><br><span class="muted" id="slabel">${strokes.length} ${tt('strokesWord')} (KanjiVG, CC BY-SA 3.0)</span></span></div>`:`<p class="muted">${tt('noStrokeData')} ・ <a href="https://raw.githubusercontent.com/KanjiVG/kanjivg/main/kanji/${cp}.svg" target="_blank" rel="noopener">${tt('viewExternal')}</a></p>`}</div></div></div>`;
     } else det.innerHTML = '<p class="muted">'+tt('kanjiHint')+'</p>';
   }
 }
@@ -709,9 +722,7 @@ function mcqInstruction(q){
   return '';
 }
 let session=null, timerInt=null;
-function startSession(list, opts){
-  document.body.classList.add('focus'); window.scrollTo(0,0);
-  session={list:opts.ordered?list.slice():shuffle(list),i:0,answers:{},typed:{},counted:new Set(),graded:new Set(),mode:opts.mode,deadline:opts.mins?Date.now()+opts.mins*60000:null,level:opts.level||'',started:Date.now()};
+function startTimer(){
   clearInterval(timerInt);
   timerInt=setInterval(()=>{
     const el=document.querySelector('#tmr'); if(!el) return;
@@ -719,15 +730,47 @@ function startSession(list, opts){
     if(session.deadline){ const left=session.deadline-Date.now(); if(left<=0){ clearInterval(timerInt); finishSession(); return; } el.textContent=Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0'); }
     else { const s=Math.floor((Date.now()-session.started)/1000); el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
   },500);
+}
+function startSession(list, opts){
+  document.body.classList.add('focus'); window.scrollTo(0,0);
+  session={list:opts.ordered?list.slice():shuffle(list),i:0,answers:{},typed:{},counted:new Set(),graded:new Set(),mode:opts.mode,deadline:opts.mins?Date.now()+opts.mins*60000:null,level:opts.level||'',started:Date.now()};
+  startTimer();
   drawQ();
 }
+/* v7: persist the active session (jcbt_session) so a reload does not destroy it */
+function saveSession(){
+  if(!session) return;
+  const data={ids:session.list.map(q=>q.id),i:session.i,answers:session.answers,typed:session.typed,mode:session.mode,level:session.level,deadline:session.deadline,started:session.started,graded:[...session.graded],counted:[...session.counted],savedAt:Date.now()};
+  try{ store.set('jcbt_session', JSON.stringify(data)); }catch(e){}
+}
+function clearSavedSession(){ try{ localStorage.removeItem('jcbt_session'); }catch(e){} try{ store.set('jcbt_session',''); }catch(e){} }
+function loadSavedSession(){
+  const raw=store.get('jcbt_session'); if(!raw) return null;
+  let d; try{ d=JSON.parse(raw); }catch(e){ return null; }
+  if(!d || !Array.isArray(d.ids) || !d.ids.length) return null;
+  if(Date.now()-(d.savedAt||0) > 864e5) return null;
+  const list=d.ids.map(id=>bank.find(q=>q.id===id)).filter(Boolean);
+  if(list.length!==d.ids.length) return null;
+  return {data:d, list};
+}
+function resumeSession(){
+  const s=loadSavedSession(); if(!s) return;
+  const d=s.data;
+  document.body.classList.add('focus'); window.scrollTo(0,0);
+  session={list:s.list,i:Math.min(Math.max(0,d.i||0),s.list.length-1),answers:d.answers||{},typed:d.typed||{},counted:new Set(d.counted||[]),graded:new Set(d.graded||[]),mode:d.mode||'drill',deadline:d.deadline||null,level:d.level||'',started:d.started||Date.now()};
+  startTimer();
+  if(session.deadline && session.deadline<=Date.now()){ finishSession(); return; }
+  drawQ();
+}
+function discardSession(){ clearSavedSession(); drawDashboard(); }
+window.addEventListener('beforeunload', e=>{ if(session){ e.preventDefault(); e.returnValue=''; } });
 function drawQ(){
   const q=session.list[session.i]; if(!q){finishSession();return;}
   const chosen=session.answers[q.id];
   const minst = q.type==='typed' ? '' : mcqInstruction(q);
   const isTyped = q.type==='typed';
   const inst = isTyped ? `<div class="instbar">${typedInstruction(q)}</div>` : (minst?`<div class="instbar">${minst}</div>`:'');
-  const listen = q.script?`<div style="margin:12px 0"><button class="btn primary listenbtn" onclick="speak()">${ICON.play} ${tt('listenBtn')}</button><div class="raterow"><button class="btn ratechip ${speakRate===0.75?'on':''}" onclick="setRate(0.75)">0.75x</button><button class="btn ratechip ${speakRate===1?'on':''}" onclick="setRate(1)">1.0x</button></div><p class="muted" style="margin:6px 0 0">${tt('listenNote')}</p></div>`:'';
+  const listen = q.script?`<div style="margin:12px 0"><button class="btn primary listenbtn" id="listenbtn" onclick="speak()">${ICON.play} ${tt('listenBtn')}</button><div class="raterow"><button class="btn ratechip ${speakRate===0.75?'on':''}" data-rate="0.75" onclick="setRate(0.75)">0.75x</button><button class="btn ratechip ${speakRate===1?'on':''}" data-rate="1" onclick="setRate(1)">1.0x</button></div><p class="muted" style="margin:6px 0 0">${tt('listenNote')}</p></div>`:'';
   const opts = isTyped ? '' : `<div id="opts">${q.options.map((o,idx)=>`<button class="opt ${chosen===idx?'sel':''}" onclick="choose(${idx})"><span class="onum">${idx+1}</span>${q.oimgs&&q.oimgs[idx]!=null?`<img src="${IMG(q.oimgs[idx])}" alt="${o}" style="max-width:92%;display:block;margin:4px auto">`:(session.mode==='drill'?glossifyF(o):o)}</button>`).join('')}</div>`;
   const answered = chosen!==undefined;
   const isLast = session.i+1>=session.list.length;
@@ -743,15 +786,17 @@ function drawQ(){
   <div class="qtext">${qtextHTML(q)}</div>
   ${inst}
   ${opts}
-  ${isTyped?`<div class="qtyped"><input id="tinput" lang="ja" type="text" autocomplete="off" placeholder="${tt('answerPh')}" value="${session.typed[q.id]||''}" onkeydown="if(event.key==='Enter')answerTyped()" onfocus="try{this.scrollIntoView({block:'center'})}catch(e){}"><button class="btn primary" onclick="answerTyped()">${tt('answerBtn')}</button></div>`:''}
+  ${isTyped?`<div class="qtyped"><input id="tinput" lang="ja" type="text" autocomplete="off" placeholder="${tt('answerPh')}" value="${session.typed[q.id]||''}" onkeydown="typedKey(event)" onfocus="try{this.scrollIntoView({block:'center'})}catch(e){}"><button class="btn primary" onclick="answerTyped()">${tt('answerBtn')}</button></div>`:''}
   <div id="fb"></div>
   </div>
-  <div class="qfoot">
+  <div class="qfoot"><div class="qfrow">
   ${session.i>0?`<button class="btn" onclick="session.i--;drawQ()">${tt('prevBtn')}</button>`:''}
-  ${isLast?'':`<button class="btn ${isTyped&&!answered?'':'primary'}" onclick="session.i++;drawQ()">${tt('nextBtn')}</button>`}
-  <button class="btn ${isLast&&(!isTyped||answered)?'primary':''}" id="finbtn" onclick="armFinish(this)">${tt('finishBtn')}</button></div><div class="kbhint">${tt('kbHint')}</div></div>`;
+  ${isLast?'':`<button class="btn ${isTyped&&!answered?'':'primary'}" onclick="session.i++;drawQ();focusAfterAdvance()">${tt('nextBtn')}</button>`}
+  <button class="btn ${isLast&&(!isTyped||answered)?'primary':''}" id="finbtn" onclick="armFinish(this)">${tt('finishBtn')}</button></div><div class="kbhint">${tt('kbHint')}</div></div></div>`;
+  finArmed=false; speaking=false;
   const qs=document.querySelector('#qscroll'); if(qs) qs.style.setProperty('--qfs', qfs);
   if(session.mode==='drill'&&chosen!==undefined) showFeedback(q,chosen,false);
+  saveSession();
 }
 function toggleBookmark(){
   const q = session && session.list[session.i]; if(!q) return;
@@ -771,12 +816,22 @@ function pickVoice(female){
   if(female && f) return f; if(!female && m) return m;
   return female ? (f || jaVoices[0]) : (m || jaVoices[jaVoices.length-1]);
 }
+let speaking = false;
+function setListenLabel(st){
+  const b=document.querySelector('#listenbtn'); if(!b) return;
+  if(st==='stop') b.innerHTML = '■ ' + tt('listenStop');
+  else if(st==='again') b.innerHTML = ICON.play + ' ' + tt('listenAgain');
+  else b.innerHTML = ICON.play + ' ' + tt('listenBtn');
+}
 function speak(){
-  const q=session.list[session.i]; if(!q || !q.script) return;
-  speechSynthesis.cancel();
+  const q=session && session.list[session.i]; if(!q || !q.script) return;
+  if(!('speechSynthesis' in window)) return;
+  if(speaking){ try{ speechSynthesis.cancel(); }catch(e){} speaking=false; setListenLabel('again'); return; }
+  try{ speechSynthesis.cancel(); }catch(e){}
   const raw = q.script.replace(/\\n/g,'\n');
   const turns = raw.split(/\n+/).map(t=>t.trim()).filter(Boolean);
   const chunks = turns.length>1 ? turns : [raw.replace(/\n/g,' ')];
+  const us = [];
   chunks.forEach(t=>{
     const female = /^女/.test(t);
     const male = /^男/.test(t);
@@ -786,15 +841,47 @@ function speak(){
     u.lang='ja-JP'; u.rate=speakRate;
     const v = pickVoice(female && !male);
     if(v) u.voice = v;
-    speechSynthesis.speak(u);
+    us.push(u);
   });
+  if(!us.length) return;
+  const last = us[us.length-1];
+  last.onend = ()=>{ speaking=false; setListenLabel('again'); };
+  last.onerror = ()=>{ speaking=false; setListenLabel('again'); };
+  speaking = true; setListenLabel('stop');
+  us.forEach(u=>{ try{ speechSynthesis.speak(u); }catch(e){} });
 }
-let finArmTimer = null;
+/* v7: two-tap Finish arm no longer expires; it persists until navigation (drawQ resets finArmed) or finish */
+let finArmed = false;
 function armFinish(el){
-  if(el.dataset.armed){ clearTimeout(finArmTimer); finishSession(); return; }
-  el.dataset.armed = '1'; el.textContent = tt('finishConfirm'); el.style.color = 'var(--danger)';
-  clearTimeout(finArmTimer);
-  finArmTimer = setTimeout(()=>{ const b = document.querySelector('#finbtn'); if(b){ delete b.dataset.armed; b.textContent = tt('finishBtn'); b.style.color = 'var(--text-2)'; } }, 3500);
+  if(finArmed){ finArmed=false; finishSession(); return; }
+  finArmed = true;
+  document.querySelectorAll('#finbtn,#finbtn2').forEach(b=>{ b.dataset.armed='1'; b.textContent=tt('finishConfirm'); b.style.color='var(--danger)'; });
+}
+/* v7: typed-question keyboard flow — Enter submits, then (after feedback) Enter advances. IME composition is never intercepted. */
+function focusAfterAdvance(){
+  const q=session && session.list[session.i]; if(!q) return;
+  if(q.type==='typed'){ const el=document.querySelector('#tinput'); if(el){ el.focus(); try{ el.setSelectionRange(el.value.length, el.value.length); }catch(e){} } }
+  else if(document.activeElement && document.activeElement.blur && document.activeElement!==document.body){ document.activeElement.blur(); }
+}
+function advanceSession(){
+  if(!session) return;
+  if(session.i+1<session.list.length){ session.i++; drawQ(); focusAfterAdvance(); }
+  else { const f=document.querySelector('#finbtn'); if(f) f.click(); }
+}
+function typedKey(e){
+  if(e.isComposing || e.keyCode===229) return;
+  if(!session) return;
+  const q=session.list[session.i]; if(!q || q.type!=='typed') return;
+  const answered = session.answers[q.id]!==undefined;
+  if(e.key==='Enter'){
+    e.preventDefault();
+    if(!answered) answerTyped();
+    else advanceSession();
+  } else if(e.key==='ArrowRight' && answered){
+    const el=e.target;
+    if(el && el.selectionStart!=null && el.selectionStart < el.value.length) return;
+    e.preventDefault(); advanceSession();
+  }
 }
 document.addEventListener('keydown', e=>{
   if(!session || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -808,12 +895,12 @@ document.addEventListener('keydown', e=>{
     if(q.type!=='typed' && Array.isArray(q.options) && (+e.key) <= q.options.length){ choose(+e.key - 1); e.preventDefault(); }
     return;
   }
-  if(e.key==='ArrowRight'){ if(session.i+1<session.list.length){ session.i++; drawQ(); e.preventDefault(); } return; }
+  if(e.key==='ArrowRight'){ if(session.i+1<session.list.length){ session.i++; drawQ(); focusAfterAdvance(); e.preventDefault(); } return; }
   if(e.key==='ArrowLeft'){ if(session.i>0){ session.i--; drawQ(); e.preventDefault(); } return; }
   if(e.key==='Enter'){
     e.preventDefault();
     if(q.type==='typed' && session.answers[q.id]===undefined){ answerTyped(); return; }
-    if(session.i+1<session.list.length){ session.i++; drawQ(); }
+    if(session.i+1<session.list.length){ session.i++; drawQ(); focusAfterAdvance(); }
     else { const f=document.querySelector('#finbtn'); if(f) f.click(); }
   }
 });
@@ -821,6 +908,7 @@ function choose(idx){
   const q=session.list[session.i];session.answers[q.id]=idx;
   if(session.mode==='drill'){showFeedback(q,idx,true);document.querySelectorAll('.opt').forEach((el,i)=>{el.classList.toggle('sel',i===idx);el.classList.toggle('right',i===q.answer);el.classList.toggle('wrong',i===idx&&idx!==q.answer);});}
   else drawQ();
+  saveSession();
 }
 function normTyped(v,kind){ let x=(v||'').trim().replace(/\s+/g,'').replace(/。$/,''); if(kind==='reading'){ x=x.replace(/[ァ-ヶ]/g, ch=>String.fromCharCode(ch.charCodeAt(0)-0x60)); } return x; }
 function answerTyped(){
@@ -830,19 +918,40 @@ function answerTyped(){
   const ok = variants.some(v=>normTyped(v,q.kind)===normTyped(raw,q.kind)) && normTyped(raw,q.kind).length>0;
   session.answers[q.id]= ok?0:1;
   if(session.mode==='drill'){ showFeedback(q, ok?0:1, true); } else drawQ();
+  saveSession();
 }
 function showFeedback(q,idx,record){
   const ok=idx===q.answer;
   if(record && session && !session.graded.has(q.id)){ session.graded.add(q.id); stats[q.id]=ok; if(ok)recordHit(q); else recordMiss(q); countDaily(q,ok); }
   const nq=document.querySelector('.qfoot .btn[onclick*="session.i++"]'); if(nq) nq.classList.add('primary');
   const fb2=document.querySelector('#finbtn'); if(fb2 && session.i+1>=session.list.length) fb2.classList.add('primary');
-  if(q.type==='typed'){ document.querySelector('#fb').innerHTML=`<div class="explain">${ok?tt('correct'):tt('wrong')+' — '+tt('answerIs')+': '+q.ans_text+' ('+tt('yourAnswer')+': '+(session.typed[q.id]||tt('noAnswer'))+')'}\n${q.explain}</div><div class="src">${tt('sourceLabel')}: ${q.source}</div>`; return; }
-  document.querySelector('#fb').innerHTML=`<div class="explain">${ok?tt('correct'):tt('wrong')+' — '+tt('answerIs')+': '+(q.answer+1)+'. '+q.options[q.answer]}\n${q.explain}${q.script?'\n\n【'+tt('scriptLabel')+'】\n'+q.script:''}</div><div class="src">${tt('sourceLabel')}: ${q.source}</div>`;
+  const fb=document.querySelector('#fb'); if(!fb) return;
+  if(q.type==='typed'){ fb.innerHTML=`<div class="explain">${ok?tt('correct'):tt('wrong')+' — '+tt('answerIs')+': '+q.ans_text+' ('+tt('yourAnswer')+': '+(session.typed[q.id]||tt('noAnswer'))+')'}\n${q.explain}</div><div class="src">${tt('sourceLabel')}: ${q.source}</div>`; }
+  else { fb.innerHTML=`<div class="explain">${ok?tt('correct'):tt('wrong')+' — '+tt('answerIs')+': '+(q.answer+1)+'. '+q.options[q.answer]}\n${q.explain}${q.script?'\n\n【'+tt('scriptLabel')+'】\n'+q.script:''}</div><div class="src">${tt('sourceLabel')}: ${q.source}</div>`; }
+  /* v7: inline primary Next directly under the feedback (short mouse travel); on the last question it is the Finish two-tap instead */
+  if(session && session.mode==='drill'){
+    const isLast=session.i+1>=session.list.length;
+    const btn=document.createElement('button');
+    btn.className='btn primary inext'; btn.style.cssText='width:100%;margin-top:12px;min-height:52px;font-size:16px';
+    if(isLast){ btn.id='finbtn2'; btn.textContent=tt('finishBtn'); btn.onclick=()=>armFinish(btn); if(finArmed){ btn.dataset.armed='1'; btn.textContent=tt('finishConfirm'); btn.style.color='var(--danger)'; } }
+    else { btn.textContent=tt('nextBtn'); btn.onclick=()=>advanceSession(); }
+    fb.appendChild(btn);
+  }
+}
+let lastCfg=null;
+function oneMoreSession(){
+  if(!lastCfg) return;
+  if(lastCfg.mode==='mock'){ render('mock'); return; }
+  const list=lastCfg.ids.map(id=>bank.find(q=>q.id===id)).filter(Boolean);
+  if(list.length) startSession(list,{mode:'drill',level:lastCfg.level,ordered:true});
 }
 function finishSession(){
   closeSheet();
   document.body.classList.remove('focus');
   clearInterval(timerInt);
+  speaking=false;
+  lastCfg={mode:session.mode, level:session.level, ids:session.list.map(q=>q.id)};
+  clearSavedSession();
   let bySec={},tot=0,cor=0;
   session.list.forEach(q=>{const ok=session.answers[q.id]===q.answer;bySec[q.section]=bySec[q.section]||{t:0,c:0};bySec[q.section].t++;tot++;if(session.answers[q.id]!==undefined)countDaily(q,ok);if(ok){bySec[q.section].c++;cor++;}if(!session.graded.has(q.id)){session.graded.add(q.id);stats[q.id]=ok;if(ok)recordHit(q);else recordMiss(q);}});
   save();
@@ -850,7 +959,7 @@ function finishSession(){
   const dt=today(), dacc=dt.a?Math.round(dt.c/dt.a*100):0, gpct2=goal.target?Math.min(100,Math.round(dt.a/goal.target*100)):0;
   const lvStats=['N4','N3','N2'].map(l=>{const v=(dt.lv&&dt.lv[l])||{a:0,c:0};const la=v.a?Math.round(v.c/v.a*100):0;return `<div class="dashstat"><div class="n">${v.a}</div><div class="l">${l} (${tt('repAccShort')} ${la}%)</div></div>`;}).join('');
   const dailyCard=`<div class="card" id="dailycard"><h3>${tt('repTitle')} (${dayKey(new Date())})</h3>
-  <div class="dashgrid">
+  <div class="dashgrid resgrid">
     <div class="dashstat"><div class="n">${dt.a}</div><div class="l">${tt('repSolved')}</div></div>
     <div class="dashstat"><div class="n">${dacc}%</div><div class="l">${tt('repAcc')}</div></div>
     <div class="dashstat"><div class="n">${fmtTime(dt.sec)}</div><div class="l">${tt('repTime')}</div></div>
@@ -866,7 +975,8 @@ function finishSession(){
   app.innerHTML=`<div class="page"><div class="scroll"><div class="card"><div class="big">${cor} / ${tot} (${pct}%)</div>
   ${session.mode==='mock'?`<p class="muted">${tt('mockNote').replace('{pct}',pct)}</p>`:''}
   ${lowWarn}
-  <table>${Object.entries(bySec).map(([s,v])=>`<tr><td>${s}</td><td>${v.c} / ${v.t}</td></tr>`).join('')}</table></div>
+  <table>${Object.entries(bySec).map(([s,v])=>`<tr><td>${s}</td><td>${v.c} / ${v.t}</td></tr>`).join('')}</table>
+  <div class="row" style="margin-top:12px"><button class="btn primary" id="onemore" onclick="oneMoreSession()">${tt('oneMoreBtn')}</button></div></div>
   ${dailyCard}
   <div class="card"><h3>${tt('resultsReview')}</h3>${session.list.map(q=>{const a=session.answers[q.id];const ok=a===q.answer;return `<div class="gcard"><span class="tag">${q.level}</span> <span class="tag">${q.section}</span> ${a===undefined?'<span style="color:var(--text-2)">⏭ '+tt('noAnswerMark')+'</span>':(ok?'<span class="okc">✓</span>':'<span class="ngc">✗</span>')} ${q.q}<br><span class="muted">${tt('yourAnswer')}: ${a===undefined?tt('noAnswer'):q.type==='typed'?(session.typed[q.id]||tt('noAnswer')):q.options[a]}／${tt('answerIs')}: ${q.type==='typed'?q.ans_text:q.options[q.answer]}</span><div class="muted">${q.explain}</div>${q.script?`<div class="muted">【${tt('scriptLabel')}】${q.script.replace(/\n/g,'／')}</div>`:''}<div class="src">${tt('sourceLabel')}: ${q.source}</div></div>`;}).join('')}</div></div></div>`;
   session=null;
@@ -932,7 +1042,7 @@ function renderReview(){
 function removeBookmark(id){ delete bookmarks[id]; saveBookmarks(); render('review'); }
 function startBookmarkDrill(){ const list = bank.filter(q=>bookmarks[q.id]); if(!list.length) return; startSession(list, {mode:'drill'}); }
 function dueBank(){const now=Date.now();return bank.filter(q=>miss[q.id]&&miss[q.id].due<=now);}
-const PROG_KEYS = ['jcbt_daily','jcbt_mastered','jcbt_goal','jcbt_gdone','jcbt_kdone','jcbt_ldone','jcbt_miss','jcbt_stats','jcbt_bench','jcbt_pathway','jcbt_furi','jcbt_lang','jcbt_imported','jcbt_bookmarks'];
+const PROG_KEYS = ['jcbt_daily','jcbt_mastered','jcbt_goal','jcbt_gdone','jcbt_kdone','jcbt_ldone','jcbt_miss','jcbt_stats','jcbt_bench','jcbt_pathway','jcbt_furi','jcbt_lang','jcbt_imported','jcbt_bookmarks','jcbt_session'];
 function exportProg(){
   const data = {}; PROG_KEYS.forEach(k=>{ const v = store.get(k); if(v !== null) data[k] = v; });
   const box = document.querySelector('#progbox'); box.value = JSON.stringify({app:'japanese-cbt-study', ver:1, data});
@@ -997,12 +1107,15 @@ const ICON = {
   chev:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>'
 };
 let qfs = 1, speakRate = 0.92;
+Object.assign(I18N.en,{resumeTitle:"Unfinished session",resumeBtn:"Resume",discardBtn:"Discard",listenStop:"Stop",listenAgain:"Listen again",oneMoreBtn:"One more session"});
+Object.assign(I18N.uk,{resumeTitle:"Незавершена сесія",resumeBtn:"Продовжити",discardBtn:"Скинути",listenStop:"Стоп",listenAgain:"Слухати ще раз",oneMoreBtn:"Ще одну сесію"});
+Object.assign(I18N.ru,{resumeTitle:"Незавершённая сессия",resumeBtn:"Продолжить",discardBtn:"Сбросить",listenStop:"Стоп",listenAgain:"Слушать ещё раз",oneMoreBtn:"Ещё одну сессию"});
 function fmtDeadline(){ const m = {en:'January 31, 2027', uk:'31 січня 2027', ru:'31 января 2027'}; return m[lang] || m.en; }
 function fmtD(iso){ const p = iso.split('-'); const mo = {en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], uk:['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'], ru:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря']}; const mm = mo[lang] || mo.en; return (+p[2]) + ' ' + mm[(+p[1]) - 1]; }
 function goDrillLevel(l){ const pool = bank.filter(q=>q.level===l); if(!pool.length){ alert('No questions for this selection yet.'); return; } const rem = goal.target - today().a; const n = rem > 0 ? Math.max(5, Math.min(30, rem)) : 10; startSession(orderDrillPool(pool).slice(0, n), {mode:'drill', level:l, ordered:true}); }
 function toggleAa(){ const s = document.querySelector('#aasheet'); if(s) s.hidden = !s.hidden; }
 function qfsAdj(d){ qfs = Math.min(1.3, Math.max(0.85, Math.round((qfs + d) * 10) / 10)); const s = document.querySelector('#qscroll'); if(s) s.style.setProperty('--qfs', qfs); }
-function setRate(r){ speakRate = r; speak(); }
+function setRate(r){ speakRate = r; document.querySelectorAll('.ratechip').forEach(c=>c.classList.toggle('on', +c.dataset.rate===r)); if(speaking){ try{ speechSynthesis.cancel(); }catch(e){} speaking=false; } speak(); }
 function askExit(){ if(document.querySelector('#sheetwrap')) return; const d = document.createElement('div'); d.id = 'sheetwrap'; d.innerHTML = `<div class="sheet"><h3>${tt('exitTitle')}</h3><p class="muted">${tt('exitBody')}</p><button class="btn primary" onclick="closeSheet()">${tt('exitKeep')}</button><button class="btn dangerbtn" onclick="closeSheet();finishSession()">${tt('exitFinish')}</button></div>`; d.addEventListener('click', e=>{ if(e.target === d) closeSheet(); }); document.body.appendChild(d); }
 function closeSheet(){ const d = document.querySelector('#sheetwrap'); if(d) d.remove(); }
 function toggleFuriSetting(){ furiOn = !furiOn; store.set('jcbt_furi', furiOn ? '1' : '0'); renderSettings(); }
